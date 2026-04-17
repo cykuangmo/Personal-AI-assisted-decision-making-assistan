@@ -1,0 +1,52 @@
+@import 'tailwindcss';
+
+@theme {
+  --font-display: 'Nunito', 'PingFang SC', 'Microsoft YaHei', system-ui, sans-serif;
+  --color-cream: #fffbf5;
+  --color-ink: #1e293b;
+  --color-mint: #5eead4;
+  --color-mint-dark: #2dd4bf;
+  --color-lilac: #c4b5fd;
+  --color-peach: #fda4af;
+  --color-sun: #fde047;
+}
+
+html {
+  @apply antialiased;
+  font-family: var(--font-display);
+}
+
+body {
+  @apply m-0 min-h-dvh text-ink;
+  background: radial-gradient(1200px 600px at 10% -10%, #e0f2fe 0%, transparent 50%),
+    radial-gradient(900px 500px at 100% 0%, #fce7f3 0%, transparent 45%),
+    var(--color-cream);
+}
+
+@keyframes floaty {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+@keyframes wiggle {
+  0%,
+  100% {
+    transform: rotate(-3deg);
+  }
+  50% {
+    transform: rotate(3deg);
+  }
+}
+
+.animate-floaty {
+  animation: floaty 3s ease-in-out infinite;
+}
+
+.animate-wiggle {
+  animation: wiggle 2.2s ease-in-out infinite;
+}
